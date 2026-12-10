@@ -7,19 +7,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
   </head>
     <body>
-<!--This page is simple in design: it holds 4 buttons (plus a secrect button) 
+<!--This page is simple in design: it holds 4 buttons (plus a secret button) 
 to navigate to other places.-->
 <!--This makes the header center-->
       <header class="text-center">
         <h1>Dashboard</h1>
       </header>
-      <button><img src="./images/Helmet.jpg" id="knight-button" alt="Helmet Icon" width="50" height="50"></button>
-<!--Connected JS-->
-      <script src="./js/script.js"></script> 
       <!--using Bootstrap to make the buttons more easily seen.-->
-  <a href="index.html" class="btn btn-primary">Main menu</a>
-  <a href="campus_map.html" class="btn btn-primary">Map</a>
-  <a href="notepad.html" class="btn btn-primary">My College Life</a>
-  <a href="calendar.html" class="btn btn-primary">Calendar</a> 
-  </body>
+      <div >
+        <a href="index.html" class="bigbutton" >Main menu</a>
+      </div>
+      <div class="topright">    
+        <a href="campus_map.html" class="bigbutton">Map</a>
+      </div>
+      <div class="middleleft">
+        <a href="notepad.html" class="bigbutton">My College Life</a>
+      </div>
+      <div class= "middleright">
+        <a href="calendar.html" class="bigbutton">Calendar</a>
+      </div>
+      <div class ="bottomleft">
+        <button class = "icon"><img src="./images/Helmet.jpg" id="knight-button" alt="Helmet Icon" width="50" height="50"></button>
+      </div>
+    </body>
+    <!--used JS in the HTML proper because there wasn't another way I found to let JS first check if
+    the ids were actually in the page I was on and it messed up the logic otherwise.-->
+          <script>
+        let knight = document.getElementById("knight-button")
+        let clicks = 0
+        // this this the code to get the user to the secret page if they click
+        // the knight icon twice:
+        knight.addEventListener("click", function() {
+            console.log("Button clicked")
+            clicks++
+            let total = 2
+          if (clicks === total){
+            window.location.href = "Secret_page.html"
+            };
+        });
+      </script>
   </html>
